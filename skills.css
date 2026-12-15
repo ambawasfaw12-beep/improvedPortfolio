@@ -1,0 +1,234 @@
+.btn.alt {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-color: var(--line);
+    box-shadow: none
+}
+
+.btn.alt:hover {
+    background: var(--glass-strong);
+    border-color: var(--cyan);
+    box-shadow: 0 14px 34px -14px rgba(34, 211, 238, .6)
+}
+
+.site-header>.btn {
+    animation: ring 2.8s ease-out infinite
+}
+
+h1 {
+    font-weight: 800;
+    letter-spacing: -.02em;
+    padding-bottom: .08em;
+    background: linear-gradient(90deg, #fff 0%, #c4b5fd 25%, #67e8f9 50%, #c4b5fd 75%, #fff 100%) 0 0 / 200% 100% repeat-x;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rise .8s var(--ease) both, shine 9s linear infinite
+}
+
+main {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(40px, 7vw, 96px) clamp(20px, 5vw, 64px)
+}
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 26px clamp(20px, 5vw, 64px);
+    border-top: 1px solid var(--line);
+    background: rgba(7, 11, 31, .5);
+    color: var(--mute);
+    font-size: .95rem
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        translate: 0 28px
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        translate: 0 48px;
+        scale: .96
+    }
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% 0
+    }
+}
+
+@keyframes drift {
+    to {
+        transform: translate3d(4%, -3%, 0) rotate(6deg) scale(1.08)
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1)
+    }
+
+    50% {
+        transform: scale(1.35)
+    }
+}
+
+@keyframes ring {
+    0% {
+        box-shadow: 0 0 0 0 rgba(139, 92, 246, .65)
+    }
+
+    70%,
+    100% {
+        box-shadow: 0 0 0 14px rgba(139, 92, 246, 0)
+    }
+}
+
+@keyframes progress {
+    to {
+        transform: scaleX(1)
+    }
+}
+
+@keyframes spin {
+    to {
+        --angle: 360deg
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        translate: 0 0
+    }
+
+    50% {
+        translate: 0 -12px
+    }
+}
+
+@keyframes ping {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 211, 238, .7)
+    }
+
+    100% {
+        box-shadow: 0 0 0 10px rgba(34, 211, 238, 0)
+    }
+}
+
+@media (max-width:700px) {
+    .site-header {
+        position: static
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important
+    }
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem)
+}
+
+.intro {
+    color: var(--mute);
+    margin: 14px 0 48px;
+    max-width: 50ch;
+    animation: rise .8s var(--ease) .1s both
+}
+
+.group {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 20px 40px;
+    align-items: center;
+    margin-bottom: 22px;
+    padding: 30px 34px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color .3s, box-shadow .3s
+}
+
+.group:hover {
+    border-color: rgba(139, 92, 246, .55);
+    box-shadow: var(--glow)
+}
+
+.group h2 {
+    font-size: 1.25rem
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    padding: 0
+}
+
+.chips li {
+    padding: 12px 22px;
+    background: var(--glass-strong);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: default;
+    animation: float 5s ease-in-out infinite;
+    transition: background .3s, border-color .3s, transform .3s var(--ease), box-shadow .3s
+}
+
+.chips li:nth-child(even) {
+    animation-duration: 6.5s;
+    animation-delay: -2s
+}
+
+.chips li:nth-child(3n) {
+    animation-delay: -3.5s
+}
+
+.chips li:hover {
+    background: linear-gradient(120deg, #7c3aed, #4f46e5);
+    border-color: transparent;
+    transform: translateY(-5px) scale(1.06);
+    box-shadow: var(--glow)
+}
+
+@supports (animation-timeline: view()) {
+    .group {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%
+    }
+}
+
+@media (max-width:700px) {
+    .group {
+        grid-template-columns: 1fr
+    }
+}
