@@ -19,6 +19,8 @@
     margin: 0
 }
 
+/* this @property --agnle is a css variable like i ahve in :root this is used to amke variable but why i use this insted of putign it in the :root b.c if i put it there the browser will not no the number b/c it become stiing but when i use this i an tellling the browser that this is  a variable that can be number of an thing that we give it like if it was in the :root the browser will not now the d/f b/n 0deg and 360deg b/c it see it as a string and but is  i usee this the browse now that when ti is 360deg or 0deg */
+
 @property --angle {
     syntax: '<angle>';
     initial-value: 0deg;
