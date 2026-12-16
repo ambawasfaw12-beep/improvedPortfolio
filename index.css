@@ -158,7 +158,6 @@ h1 {
     white-space: nowrap;
     padding: 9px 18px;
     background: rgba(13, 19, 48, .8);
-    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border: 1px solid var(--line);
     color: #fff;
@@ -191,7 +190,6 @@ h1 {
     min-width: 190px;
     padding: 22px 32px;
     background: var(--glass);
-    -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -209,9 +207,7 @@ h1 {
     font-size: 2.4rem;
     font-weight: 800;
     background: linear-gradient(120deg, #c4b5fd, var(--cyan));
-    -webkit-background-clip: text;
     background-clip: text;
-    -webkit-text-fill-color: transparent
 }
 
 .stats dt {

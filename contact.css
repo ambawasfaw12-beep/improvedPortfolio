@@ -28,7 +28,6 @@ h1 {
     list-style: none;
     padding: 6px 28px;
     background: var(--glass);
-    -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
     border: 1px solid var(--line);
     border-radius: var(--radius)
@@ -72,7 +71,6 @@ form {
     gap: 18px;
     padding: 30px;
     background: var(--glass);
-    -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -107,12 +105,6 @@ textarea:focus {
     background: rgba(255, 255, 255, .08);
     border-color: var(--cyan);
     box-shadow: 0 0 0 4px rgba(34, 211, 238, .18), 0 0 24px -4px rgba(34, 211, 238, .45)
-}
-
-input:-webkit-autofill {
-    -webkit-text-fill-color: var(--ink);
-    box-shadow: 0 0 0 1000px #121842 inset;
-    caret-color: var(--ink)
 }
 
 button.btn {

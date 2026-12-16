@@ -52,15 +52,6 @@ h1 {
     transition: background .3s, border-color .3s, transform .3s var(--ease), box-shadow .3s
 }
 
-.chips li:nth-child(even) {
-    animation-duration: 6.5s;
-    animation-delay: -2s
-}
-
-.chips li:nth-child(3n) {
-    animation-delay: -3.5s
-}
-
 .chips li:hover {
     background: linear-gradient(120deg, #7c3aed, #4f46e5);
     border-color: transparent;

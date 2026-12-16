@@ -38,11 +38,6 @@ body {
     font-size: 1.05rem
 }
 
-::selection {
-    background: var(--violet);
-    color: #fff
-}
-
 h1,
 h2,
 h3 {
@@ -64,47 +59,6 @@ img {
     outline-offset: 3px
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: -20%;
-    z-index: -2;
-    background:
-        radial-gradient(40% 40% at 20% 25%, rgba(139, 92, 246, .38), transparent 70%),
-        radial-gradient(35% 35% at 80% 20%, rgba(34, 211, 238, .22), transparent 70%),
-        radial-gradient(45% 45% at 60% 85%, rgba(79, 70, 229, .28), transparent 70%);
-    animation: drift 22s ease-in-out infinite alternate
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
-    background-size: 56px 56px;
-    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 15%, transparent 75%);
-    mask-image: radial-gradient(ellipse at 50% 30%, #000 15%, transparent 75%)
-}
-
-@supports (animation-timeline: scroll()) {
-    html::before {
-        content: "";
-        position: fixed;
-        inset: 0 0 auto 0;
-        height: 3px;
-        z-index: 100;
-        background: linear-gradient(90deg, var(--violet), var(--cyan));
-        transform-origin: 0 50%;
-        transform: scaleX(0);
-        animation: progress linear both;
-        animation-timeline: scroll(root)
-    }
-}
-
 .site-header {
     position: sticky;
     top: 0;
@@ -116,7 +70,6 @@ body::after {
     gap: 12px 28px;
     padding: 16px clamp(20px, 5vw, 64px);
     background: rgba(7, 11, 31, .55);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
     backdrop-filter: blur(16px) saturate(150%);
     border-bottom: 1px solid var(--line)
 }
@@ -174,7 +127,6 @@ body::after {
     color: #fff;
     border: 1px solid rgba(255, 255, 255, .18);
     background: linear-gradient(120deg, #7c3aed, #4f46e5 50%, #0e7490);
-    background-size: 200% 100%;
     box-shadow: 0 10px 30px -10px rgba(124, 58, 237, .8);
     transition: transform .25s var(--ease), box-shadow .25s, background-position .5s var(--ease), border-color .25s
 }
@@ -190,19 +142,11 @@ body::after {
 }
 
 .btn:hover {
-    background-position: 100% 0;
-    transform: translateY(-3px);
-    box-shadow: 0 16px 36px -10px rgba(124, 58, 237, .95);
     color: #fff
-}
-
-.btn:hover::after {
-    transform: translateX(120%)
 }
 
 .btn.alt {
     background: var(--glass);
-    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border-color: var(--line);
     box-shadow: none
@@ -222,11 +166,7 @@ h1 {
     font-weight: 800;
     letter-spacing: -.02em;
     padding-bottom: .08em;
-    background: linear-gradient(90deg, #fff 0%, #c4b5fd 25%, #67e8f9 50%, #c4b5fd 75%, #fff 100%) 0 0 / 200% 100% repeat-x;
-    -webkit-background-clip: text;
     background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: rise .8s var(--ease) both, shine 9s linear infinite
 }
 
 main {
@@ -246,33 +186,6 @@ main {
     background: rgba(7, 11, 31, .5);
     color: var(--mute);
     font-size: .95rem
-}
-
-@keyframes rise {
-    from {
-        opacity: 0;
-        translate: 0 28px
-    }
-}
-
-@keyframes reveal {
-    from {
-        opacity: 0;
-        translate: 0 48px;
-        scale: .96
-    }
-}
-
-@keyframes shine {
-    to {
-        background-position: 200% 0
-    }
-}
-
-@keyframes drift {
-    to {
-        transform: translate3d(4%, -3%, 0) rotate(6deg) scale(1.08)
-    }
 }
 
 @keyframes pulse {
@@ -322,7 +235,6 @@ main {
     }
 }
 
-
 @keyframes ping {
     0% {
         box-shadow: 0 0 0 0 rgba(34, 211, 238, .7)
@@ -336,19 +248,5 @@ main {
 @media (max-width:700px) {
     .site-header {
         position: static
-    }
-}
-
-
-@media (prefers-reduced-motion:reduce) {
-    html {
-        scroll-behavior: auto
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important
     }
 }
