@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Messages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { padding: 40px 20px; }
+    h1 { margin-bottom: 8px; }
+    .subtitle { color: var(--mute); margin-bottom: 32px; }
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .messages {
+      display: grid;
+      gap: 18px;
+    }
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      backdrop-filter: blur(16px);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .card h3 { margin: 0; font-size: 1.15rem; }
+    .meta { color: var(--mute); font-size: 0.9rem; margin-top: 4px; }
+    .message-text {
+      margin: 14px 0;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    select {
+      font: inherit;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      color: var(--ink);
+    }
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+    .btn-danger:hover { background: #dc2626; }
+    .empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--mute);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge.new { background: #22d3ee33; color: #22d3ee; }
+    .badge.read { background: #a78bfa33; color: #a78bfa; }
+    .badge.replied { background: #34d39933; color: #34d399; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">YOSEPH</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="contact.html">Hire me</a>
+  </header>
+
+  <main>
+    <h1>Messages Admin</h1>
+    <p class="subtitle">Manage all contact form submissions</p>
+
+    <div class="toolbar">
+      <button class="btn" id="refreshBtn">Refresh</button>
+      <button class="btn alt" onclick="location.href='contact.html'">Back to Contact</button>
+    </div>
+
+    <div id="messages" class="messages">
+      <div class="empty">Loading messages...</div>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
