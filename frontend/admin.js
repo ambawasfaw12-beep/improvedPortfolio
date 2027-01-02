@@ -1,4 +1,4 @@
-const API = "api.php";
+const API = "../backend/api.php";
 
 async function loadMessages() {
   const container = document.getElementById("messages");

@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.textContent = "Sending...";
 
     try {
-      const res = await fetch("api.php", {
+      const res = await fetch("../backend/api.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
